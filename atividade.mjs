@@ -19,6 +19,7 @@ for(const d of days){
  if(d.contributionCount) active++
 }
 if (!days.length || sum!==calendar.totalContributions) throw Error("Calendário inconsistente")
+writeFileSync('dias.json',JSON.stringify(days.map(d=>[d.date,d.contributionCount]))+'\n')
 const max=Math.max(1,...days.map(d=>d.contributionCount))
 const peak=Math.max(1,...counts)
 let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" font-family="Arial,sans-serif" fill="#e7f5ff"><rect width="900" height="230" rx="14" fill="#0d0c26"/>'
@@ -31,12 +32,12 @@ const cells = weeks.flatMap((w,i)=>w.contributionDays.map(d=>({i,d})))
 for(const {i,d} of cells.sort((a,b)=>(a.i-a.d.weekday)-(b.i-b.d.weekday))){
   const x=34+i*8.7+d.weekday*8.7,y=112+i*1.36-d.weekday*1.36
   const h=d.contributionCount?4+37*Math.sqrt(d.contributionCount/max):0
-  const c=h?'#16ecea':'#332d50'
+  const c=h?(d.contributionCount>max*.65?'#f82fdb':d.contributionCount>max*.22?'#9663ff':'#16ecea'):'#332d50'
   svg+='<g transform="translate('+x+' '+y+')"><path fill="#2782a6" d="M-8.35 0v-'+h+'l8.35 1.3v'+h+'Z"/><path fill="#633189" d="M8.35 0v-'+h+'l-8.35 1.3v'+h+'Z"/><path fill="'+c+'" d="M-8.35 -'+h+'l8.35 -1.3 8.35 1.3 -8.35 1.3Z"/></g>'
 }
 for(const [i,n] of counts.entries()){
  let h=n ? Math.max(2,Math.round(84*n/peak)) : 0,x=576+i*42
- svg+='<rect x="'+x+'" y="'+(158-h)+'" width="25" height="'+h+'" rx="4" fill="#ee54e2"/>'
+ svg+='<rect x="'+x+'" y="'+(158-h)+'" width="25" height="'+h+'" rx="4" fill="#16ecea"/>'
  label(x,149-h,n,13)
  label(x,180,['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][i],13)
 }

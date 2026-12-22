@@ -20,6 +20,6 @@ jobs:
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add atividade.svg
+          git add atividade.svg dias.json
           if test -f meses.svg; then git add meses.svg; fi
           git diff --cached --quiet || (git commit -m 'Atualizar atividade anual' && git push)
