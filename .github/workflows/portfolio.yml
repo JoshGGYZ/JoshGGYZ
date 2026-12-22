@@ -18,7 +18,7 @@ jobs:
           node site.mjs
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add portfolio.html banner-*.svg pages-status.txt
+          git add portfolio.html banner-*.svg README.md README.en.md
           git diff --cached --quiet || (git commit -m 'Gerar portfólio independente' && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -34,8 +34,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+      - name: Check Pages
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api repos/JoshGGYZ/JoshGGYZ/pages --jq .build_type || echo disabled)
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
       - uses: actions/deploy-pages@v4
+        if: steps.check.outputs.mode == 'workflow'
         id: deploy
