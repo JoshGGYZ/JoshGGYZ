@@ -34,13 +34,27 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Check Pages
-        id: check
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mode=$(gh api repos/JoshGGYZ/JoshGGYZ/pages --jq .build_type || echo disabled)
-          echo "mode=$mode" >> "$GITHUB_OUTPUT"
       - uses: actions/deploy-pages@v4
-        if: steps.check.outputs.mode == 'workflow'
         id: deploy
+  verify:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar site e atualizar links bilíngues
+        run: |
+          for attempt in {1..12}; do
+            node site.mjs
+            if grep -q 'Explorar portfólio' README.md; then break; fi
+            sleep 5
+          done
+          grep -q 'Explorar portfólio' README.md
+          for file in ponte.png card0.svg card1.svg card2.svg; do
+            curl -fsSL --retry 3 "https://joshggyz.github.io/JoshGGYZ/$file" | cmp - "$file"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md README.en.md
+          git diff --cached --quiet || (git commit -m 'Conectar perfil ao portfólio publicado' && git push)
