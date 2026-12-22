@@ -22,13 +22,12 @@ function label(x,y,t,size=15,color='#a3bdce'){
 }
 label(26,35,sum+' contribuições · '+active+' dias ativos',21,'#68f5c5')
 label(576,35,'Por dia da semana',20,'#68f5c5')
-for(const [i,w] of weeks.entries()){
- for(const d of [...w.contributionDays].reverse()){
+const cells = weeks.flatMap((w,i)=>w.contributionDays.map(d=>({i,d})))
+for(const {i,d} of cells.sort((a,b)=>(a.i-a.d.weekday)-(b.i-b.d.weekday))){
   const x=36+i*15.5+d.weekday*15.5,y=123+i*2.75-d.weekday*2.75
   const h=d.contributionCount?4+37*Math.sqrt(d.contributionCount/max):0
   const c=h?'#62efb1':'#254557'
-  svg+='<g transform="translate('+x+' '+y+')"><path fill="#148976" d="M-15 0v-'+h+'l15 2.65v'+h+'Z"/><path fill="#09605c" d="M15 0v-'+h+'l-15 2.65v'+h+'Z"/><path fill="'+c+'" d="M-12 -'+h+'l15 -2.65 15 2.65 -15 2.65Z"/></g>'
- }
+  svg+='<g transform="translate('+x+' '+y+')"><path fill="#148976" d="M-15 0v-'+h+'l15 2.65v'+h+'Z"/><path fill="#09605c" d="M15 0v-'+h+'l-15 2.65v'+h+'Z"/><path fill="'+c+'" d="M-15 -'+h+'l15 -2.65 15 2.65 -15 2.65Z"/></g>'
 }
 for(const [i,n] of counts.entries()){
  let h=n ? Math.max(2,Math.round(84*n/peak)) : 0,x=576+i*42
