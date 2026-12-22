@@ -1,0 +1,41 @@
+name: Portfólio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html','site.mjs','ponte.png','card*.svg','.github/workflows/portfolio.yml']
+  schedule:
+    - cron: '47 */6 * * *'
+concurrency: portfolio
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node site.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add portfolio.html
+          git diff --cached --quiet || (git commit -m 'Gerar portfólio independente' && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  publish:
+    needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/deploy-pages@v4
+        id: deploy
