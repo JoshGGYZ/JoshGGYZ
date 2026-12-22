@@ -23,9 +23,9 @@ function label(x,y,t,size=15,color='#a3bdce'){
 label(26,35,sum+' contribuições · '+active+' dias ativos',21,'#68f5c5')
 label(576,35,'Por dia da semana',20,'#68f5c5')
 for(const [i,w] of weeks.entries()){
- for(const d of w.contributionDays){
-  const x=105+i*15,y=115+i*1.8-d.weekday*8
-  const h=d.contributionCount?4+47*Math.sqrt(d.contributionCount/max):0
+ for(const d of [...w.contributionDays].reverse()){
+  const x=95+i*15+d.weekday*12,y=142+i*1.35-d.weekday*8
+  const h=d.contributionCount?4+37*Math.sqrt(d.contributionCount/max):0
   const c=h?'#62efb1':'#254557'
   svg+='<g transform="translate('+x+' '+y+')"><path fill="#148976" d="M-12 0v-'+h+'l12 6v'+h+'Z"/><path fill="#09605c" d="M12 0v-'+h+'l-12 6v'+h+'Z"/><path fill="'+c+'" d="M-12 -'+h+'l12 -6 12 6 -12 6Z"/></g>'
  }
