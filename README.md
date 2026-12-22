@@ -4,7 +4,7 @@
 
 **Crio aplicações web e desktop para automatizar o trabalho que se repete.** Gosto de acompanhar o processo de ponta a ponta, desde a conversa com quem executa a tarefa até o desenho da interface e a integração com APIs.
 
-[Baixar portfólio interativo · HTML](https://github.com/JoshGGYZ/JoshGGYZ/raw/refs/heads/main/portfolio.html) · [LinkedIn ↗](https://www.linkedin.com/in/josu%C3%A9-albuquerque-477257439/)
+[Explorar portfólio ↗](https://joshggyz.github.io/JoshGGYZ/) · [LinkedIn ↗](https://www.linkedin.com/in/josu%C3%A9-albuquerque-477257439/)
 
 ![Python](https://img.shields.io/badge/Python-10182e?style=for-the-badge&logo=python&logoColor=62b4ff) ![Django](https://img.shields.io/badge/Django-10182e?style=for-the-badge&logo=django&logoColor=60edac) ![JavaScript](https://img.shields.io/badge/JavaScript-10182e?style=for-the-badge&logo=javascript&logoColor=ffdf48) ![C#](https://img.shields.io/badge/C%23-10182e?style=for-the-badge&logo=dotnet&logoColor=bd9aff) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-10182e?style=for-the-badge&logo=postgresql&logoColor=72bcff) ![Docker](https://img.shields.io/badge/Docker-10182e?style=for-the-badge&logo=docker&logoColor=4cb9ff)
 

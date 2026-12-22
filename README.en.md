@@ -4,7 +4,7 @@
 
 **I build web and desktop apps that automate repetitive work.** I like working across the whole process, from talking with the people doing the work to designing interfaces and integrating APIs.
 
-[Download interactive portfolio · HTML](https://github.com/JoshGGYZ/JoshGGYZ/raw/refs/heads/main/portfolio.html) · [LinkedIn ↗](https://www.linkedin.com/in/josu%C3%A9-albuquerque-477257439/)
+[Explore portfolio ↗](https://joshggyz.github.io/JoshGGYZ/) · [LinkedIn ↗](https://www.linkedin.com/in/josu%C3%A9-albuquerque-477257439/)
 
 ![Python](https://img.shields.io/badge/Python-10182e?style=for-the-badge&logo=python&logoColor=62b4ff) ![Django](https://img.shields.io/badge/Django-10182e?style=for-the-badge&logo=django&logoColor=60edac) ![JavaScript](https://img.shields.io/badge/JavaScript-10182e?style=for-the-badge&logo=javascript&logoColor=ffdf48) ![C#](https://img.shields.io/badge/C%23-10182e?style=for-the-badge&logo=dotnet&logoColor=bd9aff) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-10182e?style=for-the-badge&logo=postgresql&logoColor=72bcff) ![Docker](https://img.shields.io/badge/Docker-10182e?style=for-the-badge&logo=docker&logoColor=4cb9ff)
 
