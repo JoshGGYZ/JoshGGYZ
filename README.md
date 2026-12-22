@@ -18,9 +18,18 @@ Também desenvolvo **CRMs, lojas virtuais e sites**. Curso Ciências Contábeis 
 
 ## Atividade no GitHub
 
-![Calendário de contribuições e totais por dia da semana nas últimas 26 semanas](./atividade.svg)
+[![Contribuições desde janeiro e distribuição por dia da semana](./atividade.svg)](https://github.com/JoshGGYZ#js-contribution-activity)
 
-<sub>Cada bloco representa um dia. A altura indica o volume de contribuições registrado no calendário do GitHub. Atualização semanal.</sub>
+<details>
+<summary><strong>Ver contribuições por mês</strong></summary>
+
+![Contribuições mensais do ano atual](./meses.svg)
+
+O mês em andamento aparece em magenta. Cada bloco do gráfico superior representa um dia, e a altura acompanha o volume de contribuições em escala de raiz quadrada.
+
+</details>
+
+<sub>Desde 1º de janeiro · Atualização a cada 6 horas · [Consultar o calendário diário](https://github.com/JoshGGYZ#js-contribution-activity)</sub>
 
 ---
 
