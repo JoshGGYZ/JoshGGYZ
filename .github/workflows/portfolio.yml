@@ -16,10 +16,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           node site.mjs
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add portfolio.html banner-*.svg README.md README.en.md
-          git diff --cached --quiet || (git commit -m 'Gerar portfólio independente' && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
@@ -51,10 +47,11 @@ jobs:
             sleep 5
           done
           grep -q 'Explorar portfólio' README.md
-          for file in ponte.png card0.svg card1.svg card2.svg; do
+          for file in ponte.png card0.svg card1.svg card2.svg card3.svg card4.svg card5.svg; do
             curl -fsSL --retry 3 "https://joshggyz.github.io/JoshGGYZ/$file" | cmp - "$file"
           done
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md README.en.md
-          git diff --cached --quiet || (git commit -m 'Conectar perfil ao portfólio publicado' && git push)
+          curl -fsSL --retry 3 "https://joshggyz.github.io/JoshGGYZ/?v=$GITHUB_SHA" | cmp - public/index.html
+          git add portfolio.html banner-*.svg README.md README.en.md
+          git diff --cached --quiet || (git commit -m 'Sincronizar versão offline após validar o site publicado' && git push)

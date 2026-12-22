@@ -13,10 +13,14 @@
 <table><tr>
 <td width="33%" valign="top"><img src="./card0.svg" width="100%" alt=""><br><strong>Tax inbox</strong><br><br>I brought notifications from multiple state tax portals into a single inbox organized by company.</td>
 <td width="33%" valign="top"><img src="./card1.svg" width="100%" alt=""><br><strong>Invoice collection</strong><br><br>I split long searches into time windows so the team can resume from the last completed interval after an interruption.</td>
-<td width="33%" valign="top"><img src="./card2.svg" width="100%" alt=""><br><strong>AI integrations</strong><br><br>I connected agents to APIs to look up information and answer questions during support conversations.</td>
+<td width="33%" valign="top"><img src="./card2.svg" width="100%" alt=""><br><strong>Tax notice collection</strong><br><br>I automated the collection of tax discrepancy notices to help teams review outstanding issues.</td>
+</tr><tr>
+<td width="33%" valign="top"><img src="./card3.svg" width="100%" alt=""><br><strong>Online store</strong><br><br>I built an online store, from product displays to the shopping experience.</td>
+<td width="33%" valign="top"><img src="./card4.svg" width="100%" alt=""><br><strong>Structured blog</strong><br><br>I designed the navigation and article pages to make posts easier to find and read.</td>
+<td width="33%" valign="top"><img src="./card5.svg" width="100%" alt=""><br><strong>Customer management</strong><br><br>I built CRM systems to organize customer information and track interactions.</td>
 </tr></table>
 
-I also build CRMs, online stores and websites. I study Accounting at UFPI and completed C# training through Microsoft Learn.
+I study Accounting at UFPI and completed C# training through Microsoft Learn.
 
 ## GitHub activity
 

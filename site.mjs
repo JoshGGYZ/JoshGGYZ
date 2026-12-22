@@ -4,7 +4,7 @@ const src=read('index.html','utf8').replace(/const data=.*?, \$=s=>/s,()=> 'cons
 mkdirSync('public',{recursive:true})
 write('public/index.html',src)
 let standalone=src
-for (const name of ['ponte.png','card0.svg','card1.svg','card2.svg']){
+for (const name of ['ponte.png','card0.svg','card1.svg','card2.svg','card3.svg','card4.svg','card5.svg']){
  copyFileSync(name,'public/'+name)
  standalone=standalone.replace(name,'data:image/'+(name.endsWith('png')?'png':'svg+xml')+';base64,'+read(name).toString('base64'))
 }
