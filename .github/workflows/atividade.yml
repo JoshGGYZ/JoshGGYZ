@@ -4,7 +4,7 @@ on:
   push:
     paths: ['.github/workflows/atividade.yml', 'atividade.mjs']
   schedule:
-    - cron: '23 6 * * 1'
+    - cron: '23 */6 * * *'
 permissions:
   contents: write
 jobs:
@@ -14,6 +14,16 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
+      - name: Identificar cores do avatar público
+        continue-on-error: true
+        run: |
+          pip install --quiet Pillow
+          curl -fsSL 'https://avatars.githubusercontent.com/u/282236290?v=4' -o /tmp/avatar
+          python - <<'PY'
+          from PIL import Image
+          im=Image.open('/tmp/avatar').convert('RGB').resize((128,128)).quantize(12).convert('RGB')
+          print(' '.join('%d:#%02x%02x%02x'%(n,*rgb) for n,rgb in sorted(im.getcolors(),reverse=True)),file=open('paleta.txt','w'))
+          PY
       - run: node atividade.mjs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -21,4 +31,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add atividade.svg
-          git diff --cached --quiet || (git commit -m 'Atualizar gráfico semanal' && git push)
+          if test -f paleta.txt; then git add paleta.txt; fi
+          git diff --cached --quiet || (git commit -m 'Atualizar atividade anual' && git push)
