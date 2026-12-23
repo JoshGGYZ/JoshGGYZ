@@ -47,7 +47,7 @@ jobs:
             sleep 5
           done
           grep -q 'Explorar portfólio' README.md
-          for file in ponte.png card0.svg card1.svg card2.svg card3.svg card4.svg card5.svg; do
+          for file in ponte.png card0.svg card1.svg card2.svg card3.svg card4.svg; do
             curl -fsSL --retry 3 "https://joshggyz.github.io/JoshGGYZ/$file" | cmp - "$file"
           done
           git config user.name 'github-actions[bot]'

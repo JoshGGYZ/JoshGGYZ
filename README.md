@@ -14,10 +14,12 @@
 <td width="33%" valign="top"><img src="./card0.svg" width="100%" alt=""><br><strong>Caixa postal fiscal</strong><br><br>Reuni avisos de diferentes portais da SEFAZ em um único painel para acompanhar mensagens por empresa.</td>
 <td width="33%" valign="top"><img src="./card1.svg" width="100%" alt=""><br><strong>Coleta de notas</strong><br><br>Dividi a busca em períodos. Se uma consulta falhar, a equipe retoma a coleta do último intervalo concluído.</td>
 <td width="33%" valign="top"><img src="./card2.svg" width="100%" alt=""><br><strong>Coleta de malhas fiscais</strong><br><br>Automatizei a coleta de informações sobre malhas fiscais para facilitar a conferência de pendências.</td>
-</tr><tr>
-<td width="33%" valign="top"><img src="./card3.svg" width="100%" alt=""><br><strong>Loja virtual</strong><br><br>Desenvolvi uma loja virtual, da apresentação dos produtos à experiência de compra.</td>
-<td width="33%" valign="top"><img src="./card4.svg" width="100%" alt=""><br><strong>Blog estruturado</strong><br><br>Organizei a navegação e as páginas de artigos para facilitar a descoberta e a leitura de conteúdo.</td>
-<td width="33%" valign="top"><img src="./card5.svg" width="100%" alt=""><br><strong>Gestão de clientes</strong><br><br>Desenvolvi sistemas de CRM para organizar informações de clientes e acompanhar o relacionamento com cada um.</td>
+</tr></table>
+
+<table><tr>
+<td width="50%" valign="top"><img src="./card3.svg" width="100%" alt=""><br><strong>Loja virtual</strong><br><br>Desenvolvi uma loja virtual, da apresentação dos produtos à experiência de compra.</td>
+<td width="50%" valign="top"><img src="./card4.svg" width="100%" alt=""><br><strong>Blog estruturado</strong><br><br>Organizei a navegação e as páginas de artigos para facilitar a descoberta e a leitura de conteúdo.</td>
+
 </tr></table>
 
 Estudo Ciências Contábeis na UFPI e tenho formação em C# pelo Microsoft Learn.
